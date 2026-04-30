@@ -1,0 +1,992 @@
+What is SailPoint?
+
+SailPoint is a cybersecurity and Identity & Access Management (IAM) tool. It helps organizations control who has access to what systems, data, and applications.
+
+
+eg -
+
+Think of a company with thousands of employees:
+
+New employee joins → needs access to email, apps, databases
+Employee changes role → access should change
+Employee leaves → access must be removed
+
+👉 SailPoint automates all of this securely.
+
+
+What is IAM?
+
+IAM (Identity and Access Management) is a security system that controls:
+👉 Who a user is (identity)
+👉 What they can access (permissions)
+
+Simple example
+
+In a company:
+
+You log in with username/password → that’s Identity
+You can access email but not finance data → that’s Access control
+
+👉 IAM manages both.
+
+
+Benefits of SailPoint
+	Easy Installation
+	Simple setup compared to many enterprise IAM tools.
+	Simple Application Onboarding
+	50+ OOTB (Out-Of-The-Box) connectors
+	Supports web service connectors (REST APIs)
+	Can integrate custom applications
+	Strong Certification Features
+	Access reviews
+	Role-based certifications
+	Helps with compliance and audits
+	Automatic Provisioning
+	Automatically create, update, or disable user access
+	Reduces manual work
+	High Customization
+	Flexible to adapt based on business needs
+	Supports custom logic and workflows
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+⚙️ Implementation (Development Role)
+
+In SailPoint development, you mainly work on:
+
+Custom Workflows
+→ Automate business processes (joiner, mover, leaver)
+Lifecycle Events Configuration
+→ Handle employee onboarding, role changes, exits
+Custom Rules
+→ Write logic (usually in Java/Beanshell)
+Customization
+→ Modify UI, workflows, or integrations
+
+
+
+
+🛠️ Administration Role
+
+In SailPoint admin role, tasks include:
+
+Application Onboarding
+→ Connecting new apps to SailPoint
+Configuration
+→ Setting up roles, policies, workflows
+Certifications (Access Reviews)
+→ Ensure users have correct access
+Policy Violation Handling
+→ Detect and fix security issues
+Installation & Patching
+→ Maintain and upgrade SailPoint system
+
+
+
+🛠️ SailPoint Support Role
+
+The Support role is about maintaining the system and fixing issues, not heavy development.
+
+🔧 What you do in Support
+Issue Handling
+Users not getting access
+Access not removed after exit
+Login or provisioning failures
+Monitoring Jobs
+Check if scheduled tasks (like provisioning, aggregation) are running properly
+Bug Fixing
+Fix small issues in workflows or rules
+User Support
+Help employees with access-related problems
+Log Analysis
+Check logs to find root cause of issues
+Coordination
+Work with Dev/Admin teams if issue is complex
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+What is Lifecycle Manager in SailPoint?
+
+Lifecycle Manager (LCM) is a feature in SailPoint that automates the complete user lifecycle — from joining a company to leaving it.
+
+⚙️ What Lifecycle Manager Does
+Automates access requests & approvals
+Handles provisioning (Giving users access to systems/applications automatically) & de-provisioning
+👉 Provisioning = Create + Grant Access
+Manages role-based access
+Ensures security & compliance
+
+
+
+🧠 Real-Life Example
+
+If you join a company as a developer:
+
+You get Git, Jira, Email access
+
+If you move to manager:
+
+Dev access removed
+Manager tools access added
+
+If you leave:
+
+All access removed automatically
+
+👉 All handled by Lifecycle Manager
+
+
+
+What is Compliance Manager in SailPoint?
+
+Compliance Manager is a feature in SailPoint that helps organizations:
+👉 Ensure users have the correct access as per company policies and regulations
+
+
+🧠 What it does
+Access Certifications (Reviews)
+Managers review user access regularly
+Approve or revoke unnecessary access
+Policy Enforcement
+Define rules like:
+❌ A user should NOT have both Finance + Admin access
+Detect violations
+Audit & Reporting
+Generate reports for audits
+Show who has access to what
+Risk Reduction
+Identify excessive or risky access
+
+
+📊 Key Features
+Certification campaigns
+Policy violation detection
+Audit reports
+Access governance
+
+
+👉 Governance = Right access + Control + Monitoring
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+What is a Target System in SailPoint?
+
+A Target System is:
+👉 Any application or system where user accounts are created and access is given
+
+🧠 Examples of Target Systems
+Email systems (Outlook, Gmail)
+ERP tools (SAP)
+Databases
+Cloud apps (AWS, Azure)
+HR systems
+
+
+application- ad target system in iiq -> i need to configure these target system in iiq under application .salepoint provide 57+ ootb application 
+
+⚙️ Example: Active Directory (AD)
+AD is a target system
+In IIQ:
+You create an Application for AD
+Configure connection (URL, credentials, etc.)
+Then IIQ can:
+Create users
+Assign groups
+Disable accounts
+
+
+🔌 Connector in SailPoint IdentityIQ
+
+👉 Connector = Bridge between IIQ and the Target System
+
+most of the coding is in java in connector
+
+🔄 Example
+
+For Active Directory (AD):
+
+Connector connects IIQ ↔ AD
+IIQ sends request → create user
+AD creates account
+Connector brings data back to IIQ
+
+Aggregation👉 Aggregation is the process of fetching data from a target system into SailPoint IdentityIQ.
+
+Aggregation means:
+👉 Importing user accounts and data from a target system into IIQ
+
+
+What is Account Group Aggregation in SailPoint IdentityIQ?
+
+Account Group Aggregation means:
+👉 Fetching groups/roles (entitlements) from a target system into IIQ
+
+🔍 Simple Meaning
+
+👉 Account Group Aggregation = Importing groups into IIQ
+
+
+identity- users in identity iq 
+account - account in target system
+
+one identity can have multiple account 
+one sahil ad acc+salesforce etch 
+
+one sahil identity will be created -> all the acc will be mapped to identity
+
+
+👉 One Identity can have multiple Accounts
+
+✔️ Your statement (corrected):
+
+One user (Sahil)
+Has multiple accounts:
+AD account
+Salesforce account
+Other systems
+
+👉 All these accounts are linked/mapped to one Identity in IIQ
+
+
+
+identity qube - 
+
+
+
+
+
+
+What is an Authoritative Application in SailPoint IdentityIQ?
+
+Authoritative Application means:
+👉 The main (trusted) source of user identity data
+
+🔄 Example
+
+Common authoritative systems:
+
+HRMS (like Workday, SAP HR)
+
+👉 When a new employee joins:
+
+HR system creates the record
+IIQ imports it (aggregation)
+Identity is created in IIQ
+
+
+
+💡 Real-Life Scenario
+Sahil joins company → added in HR system
+IIQ fetches data → creates Identity
+Then provisioning gives access in:
+AD
+Salesforce
+Other apps
+
+An authoritative application is the trusted source system from which identity data is imported into IIQ to create and manage users.
+
+
+
+A Non-Authoritative Application is:
+👉 A system that provides account/access data, but NOT the main identity data
+
+🔄 Example
+Active Directory (AD)
+Salesforce
+Database systems
+
+👉 These systems:
+
+Have user accounts
+But identity (employee info) comes from HR / CSV
+
+
+Identity Cube is:
+👉 A complete view of a user (identity) and all their access in one place
+
+An Identity Cube stores all information about a user:
+
+Identity details
+Name, Employee ID, Department
+Accounts
+AD account
+Salesforce account
+Other systems
+Entitlements (Access)
+Groups, roles, permissions
+Roles
+Business roles assigned
+Access history
+What was given/removed
+
+
+🔄 Example
+
+For Sahil:
+
+👉 Identity Cube will show:
+
+Identity: Sahil
+Accounts:
+AD → sahil123
+Salesforce → sahil.shaikh
+Access:
+HR_Read
+Admin_Access
+
+👉 Everything in one view
+
+
+Account Provisioning means:
+👉 Creating and managing user accounts in target systems automatically
+
+
+🧠 What happens in Account Provisioning
+
+When access is requested or assigned:
+
+Create new user account
+Update existing account
+Assign roles / groups
+Disable or delete account
+
+
+Group Provisioning means: create , update ->group
+👉 Assigning or removing users from groups in a target system
+
+
+Entitlement -Account group Agregation -> group /permission /Acess of target system
+
+Identityiq group - bundle of identities based on static attribute
+
+username and password -spadmin-admin
+
+
+
+URL to open Debug Page
+
+http://localhost:8080/identityiq/debug
+
+
+/identityiq/debug.jsf
+
+How to Open Doc API Page
+http://localhost:8080/identityiq/doc
+
+
+
+👉 An authoritative application is the trusted source system from which identity data is imported into IIQ to create and manage users.
+
+
+One-Line Interview Example
+
+👉 In a real-world scenario, an HR system acts as the authoritative application, providing employee data to IIQ, which then provisions access to target systems like AD and Jira.
+
+
+Non-authoritative applications are systems like AD or Salesforce that provide account and access data but are not used to create identities in IIQ.
+
+
+Certificate is a task where we review and approve or remove user access
+
+
+Certification = Right person + Right access
+
+
+
+Revoker = the one who removes access after approval
+
+
+👉 Creation Rule in SailPoint IdentityIQ:
+
+“It sets or updates identity attributes before the identity (identity cube) is created in the IIQ database.”
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+In SailPoint IdentityIQ, adding identities from HR CSV works like this:
+
+🔄 Step-by-Step (Correct Flow)
+1. Create Application
+Go to: Applications → New Application
+Select: Delimited File (CSV)
+Provide:
+File path
+Schema (name, email, etc.)
+Save ✅
+2. Mark as Authoritative (IMPORTANT 🔥)
+
+👉 This is what you missed
+
+Set application as:
+👉 Authoritative Source
+3. Go to Tasks
+Navigate: Setup → Tasks
+4. Run Aggregation Task
+
+👉 Use:
+
+Account Aggregation (for accounts)
+OR Identity Refresh (to finalize identity creation)
+5. Select Application
+In Account Aggregation Options:
+Select your CSV application ✅
+6. Run Task ▶️
+
+👉 This will:
+
+Read CSV
+Create identities
+7. Verify
+Go to: Identities
+Users should be visible ✅
+
+
+
+What is Creation Rule in SailPoint IdentityIQ?
+
+👉 Creation Rule = Logic that runs when a new user (identity) is being created
+
+👉 It modifies or sets user data before saving in IIQ
+
+
+🧠 Example
+
+CSV data:
+
+FirstName = Sahil
+LastName = Shaikh
+
+👉 Creation Rule:
+
+Creates username = sahil.shaikh
+
+👉 Then identity is created
+
+
+inside identity user rights so we can give rights to particular user like sysadmin 
+
+
+Source mapping defines how attributes from a source system are mapped to identity attributes in IIQ.
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+non-authoritative application:
+
+A non-authoritative application is an application that does not act as the main source of truth for user identity data.
+
+
+Let’s say:
+
+HR System (like Workday) → stores employee info
+👉 This is Authoritative Application
+Email system / ServiceNow / Active Directory
+👉 These use employee data from HR
+👉 These are Non-Authoritative Applications
+
+
+
+	Type	 				Meaning
+Authoritative Application	| Source of truth (creates & updates identity data)
+Non-Authoritative Application	| Uses data but does not control it
+
+
+A delimited file is a simple text file where data is stored in rows, and each value in a row is separated by a special character called a delimiter.
+
+
+What is Account Correlation?
+
+👉 Account correlation = linking application accounts to the correct identity (person)
+
+
+Simple meaning
+HR → gives person (identity)
+Finance / AD → gives accounts
+
+Account correlation = Person ↔ Account linking
+
+
+What are Orphan Identities?
+
+👉 Orphan identities = identities that have NO valid link to the authoritative source (HR)
+
+
+Finance account still exists
+HR record deleted
+
+
+
+Orphan identities are identities in IdentityIQ that exist without a corresponding authoritative record, typically created when accounts remain in non-authoritative systems after the user has been removed from the HR system.
+
+
+🔐 What is Entitlement?
+
+👉 Entitlement = access / permission given to a user in an application
+
+
+👉 What a user is allowed to do = Entitlement
+
+
+🔵 In your Finance example
+group = Finance_Read
+group = Finance_Write
+group = Finance_Admin
+
+prune identity Cube task  options in task delete the identities which does not have any application account
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+📝 IdentityIQ – Correlation & JDBC Notes (Simple Revision)
+🧠 1. What is Authoritative Application?
+
+👉 Source system that creates Identity
+
+✔ Example:
+
+HR Feed CSV
+
+👉 Identity created from HR data
+
+🧠 2. What is Non-Authoritative Application?
+
+👉 Systems that provide accounts (not identity)
+
+✔ Example:
+
+JDBC database
+AD
+Applications
+
+👉 Used for access mapping
+
+🧠 3. IdentityIQ Purpose
+
+👉 Connect Identity ↔ Accounts
+
+✔ Creates:
+
+Identity (from HR)
+Accounts (from JDBC)
+Links both
+🧠 4. JDBC Application
+
+👉 Used to bring account data from database
+
+✔ Needs:
+
+DB URL
+User/password
+SQL query
+
+Example table:
+
+empid, username, email, department, status
+🧠 5. Identity Attribute (Very Important)
+
+👉 Common field used for matching
+
+✔ Example:
+
+employeeId = 1001
+🧠 6. Correlation Rule (CORE CONCEPT)
+
+👉 Used to match account → identity
+
+Code:
+Map map = new HashMap();
+
+String empId = (String) account.getAttribute("empid");
+
+map.put("employeeId", empId);
+
+return map;
+🧠 7. What is Map?
+
+👉 Used to pass matching condition
+
+✔ Key = Identity attribute name
+✔ Value = Account attribute value
+
+🧠 8. How Correlation Works
+JDBC Account (empid=1001)
+        ↓
+Correlation Rule (map)
+        ↓
+Identity Cube (employeeId=1001)
+        ↓
+Match Found
+        ↓
+Account linked to Identity
+🧠 9. Return Map Meaning
+
+👉 Map contains:
+
+identityAttributeName → identityAttributeValue
+
+✔ Example:
+
+employeeId → 1001
+🧠 10. Why Map is used?
+
+✔ Stores key-value pairs
+✔ Helps in identity matching
+✔ Fast lookup
+✔ Standard in Java rules
+
+🧠 11. HashMap Features
+
+✔ Key must be unique
+✔ Value can repeat
+✔ Same key → old value replaced
+
+🧠 12. JDBC Query Settings
+Test Connection SQL → SELECT 1
+SQL Statement → fetch accounts
+Stored Procedure → DB function
+
+Example:
+
+SELECT empid, username, email FROM employee_accounts;
+🧠 13. Final Flow (VERY IMPORTANT)
+HR Feed → Identity Creation
+JDBC DB → Account Import
+Correlation Rule → Match Identity
+Result → Account linked
+🔥 ONE-LINE REVISION
+
+👉 IdentityIQ uses HR data to create identities and JDBC data to create accounts, then uses a correlation rule (Map) to match both using a common attribute like employeeId.
+
+
+
+Group -> Bundle of Identities base on static attributes.
+
+Population -> Bundle of Identities based on dynamic queries.
+
+Workgroup -> Bundle of Idnetities based on capabilities.
+
+for configuraton go to setup->group->
+
+
+make sure inside identity atrridbute advance option group factory tick is enabled 
+
+
+
+Task -> Refresh Groups
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+🧠 What is a Group?
+
+👉 Group = Collection of users OR collection of permissions
+
+
+
+A group is used to assign same access to multiple users at once
+
+
+🧩 Real-world example
+In company:
+
+👉 Instead of giving access one-by-one:
+
+Sahil → Email access
+Rahul → Email access
+Priya → Email access
+
+👉 You create a group:
+
+Email_Users
+
+
+
+🧠 What is Population?
+
+👉 Population = Group of identities based on conditions (filters)
+
+
+A Population is a dynamic set of identities selected using rules/filters
+
+🧩 Easy Example
+
+👉 You don’t manually pick users
+👉 IIQ automatically selects them
+
+Example condition:
+department = IT
+
+👉 Population becomes:
+
+Sahil (IT) ✔
+Amit (IT) ✔
+Others ❌
+
+
+group and population is mainly used for testing in organizations.
+
+
+
+🧠 What is a Workgroup?
+
+👉 Workgroup = Group of users responsible for tasks/approvals (not access)
+
+🔍 Simple definition
+
+A Workgroup is a set of users used to handle approvals, certifications, or tasks
+
+
+🔍 Simple Explanation
+
+👉 If a task (like certification or access request) is assigned to a workgroup:
+
+✔ Any member of that workgroup can:
+
+Approve ✔
+Reject ✔
+Complete the task ✔
+🧩 Example
+Workgroup:
+IT_Approvers
+
+Members:
+
+Sahil
+Rahul
+Priya
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Fetch a particular identity’s information using code?
+
+✅ Method 1: Get Identity using name (most common)
+import sailpoint.object.Identity;
+
+Identity identity = context.getObjectByName(Identity.class, "sahil.shaikh");
+
+String email = identity.getEmail();
+String empId = identity.getAttribute("employeeId");
+
+
+
+✅ Method 2: Get Identity using ID
+Identity identity = context.getObjectById(Identity.class, "abcd1234-id");
+
+String email = identity.getEmail();
+
+
+
+how to get link object from identiy?
+
+🧠 What is a Link?
+
+👉 Link = Account object attached to an Identity
+
+✔ One Identity → Multiple Links (accounts)
+✔ Each Link = one application account (JDBC, AD, etc.)
+
+🎯 Goal
+
+👉 Get Link object(s) from an Identity
+
+
+
+
+2. Get all Links
+import sailpoint.object.Link;
+import java.util.List;
+
+List links = identity.getLinks();
+
+
+🔹 What is LDAP?
+LDAP = Lightweight Directory Access Protocol
+Used to store and manage user identities
+Example tools: OpenLDAP, OpenDJ
+🔹 Main Use of LDAP
+
+👉 Centralized authentication + identity management
+
+🔹 What LDAP stores
+Username
+Password
+Email
+Department
+Groups (Admin, Dev, HR)
+🔹 What LDAP does
+Stores employee data
+Verifies login (authentication)
+Provides user details to applications
+Manages groups & roles
+🔹 How Login Works
+User enters username & password
+Application sends request to LDAP
+LDAP verifies credentials
+Access granted / denied
+🔹 Real-world Flow
+Employee joins → user created in LDAP
+User logs into system
+System checks LDAP
+Access given based on role
+🔹 LDAP vs Database
+Feature	LDAP	Database
+Purpose	Identity management	General data storage
+Authentication	✅ Yes	❌ No (manual)
+Structure	Hierarchical	Tables
+Speed (search)	Very fast	Normal
+🔹 LDAP in Company Setup
+Works with IAM tools like
+SailPoint IdentityIQ
+Used in:
+Linux login
+Internal applications
+SSO systems
+🔹 Key Terms
+DN (Distinguished Name) → unique user path
+Entry → user record
+Attribute → user details (name, email)
+Bind → login/authentication
+🔹 Simple Example Structure
+dc=company
+ └── ou=IT
+      └── uid=rahul
+🎯 Interview One-Liner
+
+👉 “LDAP is a centralized directory service used to store user identities and authenticate them across multiple systems.”
+
+
+
+
+
+
+👉 Logs = system messages that tell what is happening inside IdentityIQ
+
+
+
+go to debug pag and and gear icon then you will get the path for that Server File Path  	
+C:/SailPoint/Tomcat/webapps/identityiq-8.1/WEB-INF/classes/log4j2.properties
+
+if you make any changes in log4j2.properties file then no need to restart tomcat like other app we need to click on reload logining configuration button inside the debug page
+
+
+
+log4j2.properties → controls logs
+        ↓
+sailpoint.log → shows logs
+
+
+Log4j is not a SailPoint component; it is a Java logging framework used by IdentityIQ to manage and write logs.
+
+
+Main Log Levels (in order)
+Level	Meaning
+ERROR	Only errors (something failed)
+WARN	Warnings (potential issues)
+INFO	Normal system activity
+DEBUG	Detailed debugging info
+TRACE	Very detailed (rarely used)
+
+
+
+
+-----------------------------------------------------------
+
+👉 IIQ Console = command-line tool to interact with IdentityIQ directly
+
+🧠 Correct Console Flow
+🚀 1. CHECKOUT (Export application)
+checkout Application "LDAP" to /tmp/LDAP.xml
+
+👉 Meaning:
+
+Takes LDAP application from IdentityIQ
+Saves it as XML file in given path
+🚀 2. CLEAN (Remove environment-specific data)
+clean /tmp/LDAP.xml
+
+👉 Meaning:
+
+Removes system-specific values like:
+IDs
+internal references
+environment bindings
+
+✔ Makes file reusable in another environment
+
+🚀 3. IMPORT (Load into target system)
+import /tmp/LDAP.xml
+
+👉 Meaning:
+
+Imports application into new environment (Test/Prod)
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+🧠 What is LCM?
+
+👉 Lifecycle Manager is a module in IdentityIQ that automates user access during their job life in a company.
+
+💡 Simple meaning
+
+LCM handles what happens when a user joins, moves, or leaves a company.
+
+🔄 3 Main Phases
+🟢 1. Joiner (New employee)
+
+👉 When employee joins company:
+
+✔ Identity is created
+✔ Accounts are created
+✔ Access is given
+
+Example:
+
+Sahil joins IT team
+
+👉 LCM does:
+
+Create email account
+Create AD account
+Give IT system access
+🟡 2. Mover (Role change)
+
+👉 When employee changes department:
+
+✔ Old access removed
+✔ New access added
+
+Example:
+
+Sahil IT → Finance
+
+👉 LCM does:
+
+Remove IT access
+Add Finance DB access
+🔴 3. Leaver (Exit employee)
+
+👉 When employee leaves company:
+
+✔ All access removed
+✔ Accounts disabled
+
+Example:
+
+Sahil leaves company
+
+👉 LCM does:
+
+Disable AD account
+Remove email access
+Remove DB access
+🧠 What LCM includes
+
+✔ Provisioning (create accounts)
+✔ Deprovisioning (remove accounts)
+✔ Access Requests
+✔ Approval workflows
+✔ Policy enforcement
+
+
+
