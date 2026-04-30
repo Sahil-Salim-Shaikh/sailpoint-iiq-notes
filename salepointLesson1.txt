@@ -1,3 +1,37 @@
+adding auth app
+
+
+application definatin ->new application -> configuration -> Task -> new Task -> AccountGroupAggregation -> save and execute 
+
+
+
+
+for setting up pass for all identities befor the identiy cube is create we need to set pass using creation rule unde application -> Rules -> creation rule 
+-> import sailpoint.object.Identity;
+    identity.setPassword("xyz");
+yo can also change the display attribute name using coding in creation rule like sahil.shaikh to sahil_shaikh 
+
+if you make any changes in identity side then triger refresh identiy cube for seing chances eg . multivalued etc  or do aggregation task for refreshing 
+
+
+
+first add applicaton -> then inside app add correlation rule for password -> then accountgroup aggregation and -> save and execute 
+
+
+how to create/ add  identitiy attribute -> global setting -> identitiy mapping ->add new attribute 
+
+add the attribute in ui congig to reflect the changes on ui -> debug page-> ui config-> IdentityViewAttribute ->  
+
+how to add value to attribute? source mapping -> IdentityMapping -> open attribute -> add source mapping to each attribute with all auth application .
+
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
 What is SailPoint?
 
 SailPoint is a cybersecurity and Identity & Access Management (IAM) tool. It helps organizations control who has access to what systems, data, and applications.
@@ -987,6 +1021,31 @@ Remove DB access
 ✔ Access Requests
 ✔ Approval workflows
 ✔ Policy enforcement
+
+
+🧠 What is Self-Service Request?
+
+👉 Self-Service Request means users can request access by themselves without IT doing it manually.
+
+
+🧩 Real example
+👤 Scenario:
+
+Sahil needs access to Finance database
+
+🔄 What he does:
+Goes to IdentityIQ portal
+Searches “Finance DB access”
+Clicks Request Access
+Manager approves ✔
+Access is given automatically ✔
+
+
+identityiq_home\WEB-INF\config\init-lcm.xml
+
+
+
+
 
 
 
